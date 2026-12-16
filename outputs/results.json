@@ -1,0 +1,808 @@
+{
+  "as_of": "2017-12-31",
+  "assumptions": {
+    "annual_oti": 20000.0,
+    "quota_stretch": 0.05,
+    "horizon_days": 90,
+    "mc_draws": 20000
+  },
+  "pipeline": {
+    "kpi": {
+      "bookings": 10005534.0,
+      "won_deals": 4238.0,
+      "lost_deals": 2473.0,
+      "win_rate": 0.6315005215318135,
+      "avg_won_deal": 2360.9093912222747,
+      "median_won_cycle_days": 57.0,
+      "open_pipeline_value": 4966215.0,
+      "open_deals": 2089.0,
+      "avg_price_realization": 0.9964828117859824
+    },
+    "stale": {
+      "stale_threshold_days": 116,
+      "max_won_cycle_days": 138,
+      "open_engaging_deals": 1589,
+      "stale_deals": 1393,
+      "open_engaging_value": 3892229.0,
+      "stale_value": 3423232.0,
+      "stale_value_share": 0.8795042634952877
+    },
+    "pricing": {
+      "kruskal_h": 28.9734264014406,
+      "p_value": 0.4664509200975605,
+      "rep_mean_min": 0.9752327797600662,
+      "rep_mean_max": 1.014109943943836,
+      "overall_mean": 0.9964828117859809,
+      "share_below_list": 0.5033034450212365
+    },
+    "win_rate_tests": {
+      "product": {
+        "dimension": "product",
+        "chi2": 6.477348539363709,
+        "dof": 6,
+        "p_value": 0.37189095864894817,
+        "cramers_v": 0.031067407496885156,
+        "significant_at_5pct": false
+      },
+      "sector": {
+        "dimension": "sector",
+        "chi2": 2.8312766517221224,
+        "dof": 9,
+        "p_value": 0.9706100917948224,
+        "cramers_v": 0.020539862612732378,
+        "significant_at_5pct": false
+      },
+      "segment": {
+        "dimension": "segment",
+        "chi2": 1.930985107334603,
+        "dof": 2,
+        "p_value": 0.380795591274537,
+        "cramers_v": 0.01696273364723846,
+        "significant_at_5pct": false
+      },
+      "region": {
+        "dimension": "region",
+        "chi2": 1.0076597687303177,
+        "dof": 2,
+        "p_value": 0.6042121600487984,
+        "cramers_v": 0.012253589870693617,
+        "significant_at_5pct": false
+      },
+      "manager": {
+        "dimension": "manager",
+        "chi2": 2.4360244417131347,
+        "dof": 5,
+        "p_value": 0.7860975736716687,
+        "cramers_v": 0.01905229078594206,
+        "significant_at_5pct": false
+      },
+      "rep": {
+        "dimension": "rep",
+        "chi2": 33.34771179925515,
+        "dof": 29,
+        "p_value": 0.26393697977182523,
+        "cramers_v": 0.0704919298496759,
+        "significant_at_5pct": false
+      }
+    },
+    "rep_variance_decomposition": {
+      "reps": 30,
+      "variance_share": {
+        "deal_volume": 0.6147188841991418,
+        "win_rate": -0.013776443537213417,
+        "avg_deal_size": 0.39905755933807197
+      },
+      "bookings_max_min_ratio": 9.342985149597752
+    },
+    "engagements_by_quarter": [
+      {
+        "quarter": "2017-Q1",
+        "engaged": 1619
+      },
+      {
+        "quarter": "2017-Q2",
+        "engaged": 2388
+      },
+      {
+        "quarter": "2017-Q3",
+        "engaged": 2770
+      },
+      {
+        "quarter": "2017-Q4",
+        "engaged": 1165
+      }
+    ]
+  },
+  "quota": {
+    "backtest_quarters": [
+      "2017-Q3",
+      "2017-Q4"
+    ],
+    "team_attainment": [
+      {
+        "quarter": "2017-Q2",
+        "team_target": 1191405.6,
+        "team_actual": 3086111.0,
+        "team_attainment": 2.5903109738614623
+      },
+      {
+        "quarter": "2017-Q3",
+        "team_target": 3240416.5500000003,
+        "team_actual": 2982255.0,
+        "team_attainment": 0.9203307519213848
+      },
+      {
+        "quarter": "2017-Q4",
+        "team_target": 3131367.75,
+        "team_actual": 2802496.0,
+        "team_attainment": 0.8949750472457283
+      }
+    ],
+    "methods": [
+      {
+        "method": "blend",
+        "label": "Blend (50% history, 50% pipeline)",
+        "rep_quarters": 60,
+        "wape": 0.24164338292713738,
+        "median_abs_log_attainment": 0.20589945655383557,
+        "attainment_p10": 0.6047526097753183,
+        "attainment_p90": 1.3220185898808283,
+        "attainment_p90_p10_ratio": 2.1860485899713495,
+        "share_at_or_above_100": 0.3333333333333333,
+        "share_below_50": 0.03333333333333333,
+        "share_above_150": 0.016666666666666666
+      },
+      {
+        "method": "history",
+        "label": "Historical share",
+        "rep_quarters": 60,
+        "wape": 0.24393602531560146,
+        "median_abs_log_attainment": 0.20235337410646909,
+        "attainment_p10": 0.5975295842704154,
+        "attainment_p90": 1.286495469014912,
+        "attainment_p90_p10_ratio": 2.1530238884920236,
+        "share_at_or_above_100": 0.3333333333333333,
+        "share_below_50": 0.05,
+        "share_above_150": 0.03333333333333333
+      },
+      {
+        "method": "pipeline",
+        "label": "Open-pipeline share",
+        "rep_quarters": 60,
+        "wape": 0.3166839716343696,
+        "median_abs_log_attainment": 0.263707867453321,
+        "attainment_p10": 0.5522218558821425,
+        "attainment_p90": 1.4381434279196053,
+        "attainment_p90_p10_ratio": 2.6042856011597992,
+        "share_at_or_above_100": 0.36666666666666664,
+        "share_below_50": 0.06666666666666667,
+        "share_above_150": 0.08333333333333333
+      },
+      {
+        "method": "equal",
+        "label": "Equal split",
+        "rep_quarters": 60,
+        "wape": 0.4204480331132662,
+        "median_abs_log_attainment": 0.32490648362123437,
+        "attainment_p10": 0.43489593953592165,
+        "attainment_p90": 1.2990889852697123,
+        "attainment_p90_p10_ratio": 2.9871260390611436,
+        "share_at_or_above_100": 0.3333333333333333,
+        "share_below_50": 0.18333333333333332,
+        "share_above_150": 0.05
+      }
+    ],
+    "paired_bootstrap": [
+      {
+        "a": "history",
+        "b": "equal",
+        "wape_diff": -0.17651200779766474,
+        "ci95": [
+          -0.2927612993555769,
+          -0.062393296444204986
+        ],
+        "share_of_resamples_a_better": 0.9992
+      },
+      {
+        "a": "pipeline",
+        "b": "equal",
+        "wape_diff": -0.10376406147889658,
+        "ci95": [
+          -0.21751843462541265,
+          0.018388532635183454
+        ],
+        "share_of_resamples_a_better": 0.9562
+      },
+      {
+        "a": "blend",
+        "b": "equal",
+        "wape_diff": -0.17880465018612882,
+        "ci95": [
+          -0.2906602498271429,
+          -0.06944780954268467
+        ],
+        "share_of_resamples_a_better": 0.9992
+      },
+      {
+        "a": "blend",
+        "b": "history",
+        "wape_diff": -0.0022926423884640818,
+        "ci95": [
+          -0.03877487974679009,
+          0.030974891495224886
+        ],
+        "share_of_resamples_a_better": 0.5624
+      }
+    ],
+    "recommended_method": "history",
+    "next_quarter_team_target": 2942620.8000000007
+  },
+  "comp": {
+    "plans": {
+      "linear": {
+        "name": "Linear, uncapped",
+        "description": "Paid in proportion to attainment from the first dollar; no threshold, no cap.",
+        "threshold": 0.0,
+        "cap": null,
+        "tiers": [
+          [
+            0.0,
+            null,
+            1.0
+          ]
+        ]
+      },
+      "accelerator": {
+        "name": "Threshold + 2x accelerator",
+        "description": "Nothing below 50% attainment; 1x rate up to 100%; 2x rate above 100%, uncapped.",
+        "threshold": 0.5,
+        "cap": null,
+        "tiers": [
+          [
+            0.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            null,
+            2.0
+          ]
+        ]
+      },
+      "capped": {
+        "name": "Threshold + 1.5x accelerator + decelerator, capped at 2x",
+        "description": "Nothing below 50%; 1x up to 100%; 1.5x from 100-150%; 0.5x above 150%; payout capped at 2x OTI.",
+        "threshold": 0.5,
+        "cap": 2.0,
+        "tiers": [
+          [
+            0.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.5,
+            1.5
+          ],
+          [
+            1.5,
+            null,
+            0.5
+          ]
+        ]
+      }
+    },
+    "evaluation": [
+      {
+        "method": "blend",
+        "plan": "linear",
+        "plan_name": "Linear, uncapped",
+        "total_payout": 276989.4584741086,
+        "cost_of_sales": 0.04788269339062452,
+        "payout_vs_oti_budget": 0.9232981949136954,
+        "top20_bookings_share": 0.3696541130292384,
+        "top20_payout_share": 0.22208608942450872,
+        "max_single_payout_x_oti": 1.5861061397586425,
+        "windfalls_over_2x": 0,
+        "paid_below_50pct": 2,
+        "pay_bookings_spearman": 0.47496526813003626
+      },
+      {
+        "method": "blend",
+        "plan": "accelerator",
+        "plan_name": "Threshold + 2x accelerator",
+        "total_payout": 296277.619285789,
+        "cost_of_sales": 0.05121700472255228,
+        "payout_vs_oti_budget": 0.9875920642859635,
+        "top20_bookings_share": 0.3696541130292384,
+        "top20_payout_share": 0.22401434029857115,
+        "max_single_payout_x_oti": 2.172212279517285,
+        "windfalls_over_2x": 1,
+        "paid_below_50pct": 0,
+        "pay_bookings_spearman": 0.4746106503743712
+      },
+      {
+        "method": "blend",
+        "plan": "capped",
+        "plan_name": "Threshold + 1.5x accelerator + decelerator, capped at 2x",
+        "total_payout": 284668.9177193157,
+        "cost_of_sales": 0.049210228360618405,
+        "payout_vs_oti_budget": 0.948896392397719,
+        "top20_bookings_share": 0.3696541130292384,
+        "top20_payout_share": 0.22462224203901363,
+        "max_single_payout_x_oti": 1.7930530698793212,
+        "windfalls_over_2x": 0,
+        "paid_below_50pct": 0,
+        "pay_bookings_spearman": 0.4746106503743712
+      },
+      {
+        "method": "equal",
+        "plan": "linear",
+        "plan_name": "Linear, uncapped",
+        "total_payout": 272295.869875067,
+        "cost_of_sales": 0.04707132076645425,
+        "payout_vs_oti_budget": 0.9076528995835565,
+        "top20_bookings_share": 0.3696541130292384,
+        "top20_payout_share": 0.36796848383093783,
+        "max_single_payout_x_oti": 3.4552779950466554,
+        "windfalls_over_2x": 2,
+        "paid_below_50pct": 11,
+        "pay_bookings_spearman": 0.9984440122256185
+      },
+      {
+        "method": "equal",
+        "plan": "accelerator",
+        "plan_name": "Threshold + 2x accelerator",
+        "total_payout": 294150.3633885328,
+        "cost_of_sales": 0.050849269638145664,
+        "payout_vs_oti_budget": 0.9805012112951093,
+        "top20_bookings_share": 0.3696541130292384,
+        "top20_payout_share": 0.47728173837837445,
+        "max_single_payout_x_oti": 5.91055599009331,
+        "windfalls_over_2x": 3,
+        "paid_below_50pct": 0,
+        "pay_bookings_spearman": 0.9951551784026281
+      },
+      {
+        "method": "equal",
+        "plan": "capped",
+        "plan_name": "Threshold + 1.5x accelerator + decelerator, capped at 2x",
+        "total_payout": 245573.75951901567,
+        "cost_of_sales": 0.042451915306123925,
+        "payout_vs_oti_budget": 0.8185791983967189,
+        "top20_bookings_share": 0.3696541130292384,
+        "top20_payout_share": 0.38020893642700687,
+        "max_single_payout_x_oti": 2.0,
+        "windfalls_over_2x": 0,
+        "paid_below_50pct": 0,
+        "pay_bookings_spearman": 0.9951412179658458
+      },
+      {
+        "method": "history",
+        "plan": "linear",
+        "plan_name": "Linear, uncapped",
+        "total_payout": 276502.1122474295,
+        "cost_of_sales": 0.04779844668291332,
+        "payout_vs_oti_budget": 0.9216737074914316,
+        "top20_bookings_share": 0.3696541130292384,
+        "top20_payout_share": 0.2361250299763039,
+        "max_single_payout_x_oti": 1.7017841923022174,
+        "windfalls_over_2x": 0,
+        "paid_below_50pct": 3,
+        "pay_bookings_spearman": 0.5580439010836344
+      },
+      {
+        "method": "history",
+        "plan": "accelerator",
+        "plan_name": "Threshold + 2x accelerator",
+        "total_payout": 293622.9623273678,
+        "cost_of_sales": 0.050758098719783755,
+        "payout_vs_oti_budget": 0.9787432077578927,
+        "top20_bookings_share": 0.3696541130292384,
+        "top20_payout_share": 0.24407274899731826,
+        "max_single_payout_x_oti": 2.4035683846044344,
+        "windfalls_over_2x": 2,
+        "paid_below_50pct": 0,
+        "pay_bookings_spearman": 0.5565744145529374
+      },
+      {
+        "method": "history",
+        "plan": "capped",
+        "plan_name": "Threshold + 1.5x accelerator + decelerator, capped at 2x",
+        "total_payout": 280785.6823444442,
+        "cost_of_sales": 0.048538940110722864,
+        "payout_vs_oti_budget": 0.9359522744814807,
+        "top20_bookings_share": 0.3696541130292384,
+        "top20_payout_share": 0.24387716635584744,
+        "max_single_payout_x_oti": 1.8508920961511084,
+        "windfalls_over_2x": 0,
+        "paid_below_50pct": 0,
+        "pay_bookings_spearman": 0.5565744145529374
+      },
+      {
+        "method": "pipeline",
+        "plan": "linear",
+        "plan_name": "Linear, uncapped",
+        "total_payout": 294258.4709429422,
+        "cost_of_sales": 0.05086795800596122,
+        "payout_vs_oti_budget": 0.9808615698098073,
+        "top20_bookings_share": 0.3696541130292384,
+        "top20_payout_share": 0.20975136076749226,
+        "max_single_payout_x_oti": 2.197753255277332,
+        "windfalls_over_2x": 1,
+        "paid_below_50pct": 4,
+        "pay_bookings_spearman": 0.3009724923589887
+      },
+      {
+        "method": "pipeline",
+        "plan": "accelerator",
+        "plan_name": "Threshold + 2x accelerator",
+        "total_payout": 328930.7313644236,
+        "cost_of_sales": 0.0568616922948669,
+        "payout_vs_oti_budget": 1.0964357712147452,
+        "top20_bookings_share": 0.3696541130292384,
+        "top20_payout_share": 0.20572611049415745,
+        "max_single_payout_x_oti": 3.3955065105546636,
+        "windfalls_over_2x": 5,
+        "paid_below_50pct": 0,
+        "pay_bookings_spearman": 0.29576212596187273
+      },
+      {
+        "method": "pipeline",
+        "plan": "capped",
+        "plan_name": "Threshold + 1.5x accelerator + decelerator, capped at 2x",
+        "total_payout": 299052.44372436276,
+        "cost_of_sales": 0.051696683871849065,
+        "payout_vs_oti_budget": 0.9968414790812092,
+        "top20_bookings_share": 0.3696541130292384,
+        "top20_payout_share": 0.2069514088090258,
+        "max_single_payout_x_oti": 2.0,
+        "windfalls_over_2x": 0,
+        "paid_below_50pct": 0,
+        "pay_bookings_spearman": 0.29576212596187273
+      }
+    ],
+    "recommended_plan": "capped"
+  },
+  "forecast": {
+    "model_grid": [
+      {
+        "model": "constant_rate",
+        "auc": 0.5,
+        "brier": 0.21608911987400692,
+        "log_loss": 0.6242225722093927,
+        "value_mape": 0.5290760059699642,
+        "value_max_ape": 0.6728036444920623,
+        "train_window": "1"
+      },
+      {
+        "model": "age_bucket_rate",
+        "auc": 0.7643270591750104,
+        "brier": 0.17403293678438728,
+        "log_loss": 0.5027618199054208,
+        "value_mape": 0.26883262123157126,
+        "value_max_ape": 0.47647432581913224,
+        "train_window": "1"
+      },
+      {
+        "model": "logistic",
+        "auc": 0.7017849834175462,
+        "brier": 0.192286026353721,
+        "log_loss": 0.5421152736873446,
+        "value_mape": 0.35131605447130887,
+        "value_max_ape": 0.5792609869610079,
+        "train_window": "1"
+      },
+      {
+        "model": "gradient_boosting",
+        "auc": 0.6858510573449452,
+        "brier": 0.20918514290444443,
+        "log_loss": 0.579114128863104,
+        "value_mape": 0.41817211499912993,
+        "value_max_ape": 0.6729450242465577,
+        "train_window": "1"
+      },
+      {
+        "model": "constant_rate",
+        "auc": 0.5,
+        "brier": 0.2212937498827772,
+        "log_loss": 0.6350490266029815,
+        "value_mape": 0.6008717595106142,
+        "value_max_ape": 0.7790914854809682,
+        "train_window": "2"
+      },
+      {
+        "model": "age_bucket_rate",
+        "auc": 0.6834743506182498,
+        "brier": 0.19199846214982594,
+        "log_loss": 0.5519819629455551,
+        "value_mape": 0.3904947023084332,
+        "value_max_ape": 0.48810680785510796,
+        "train_window": "2"
+      },
+      {
+        "model": "logistic",
+        "auc": 0.6346915918150804,
+        "brier": 0.216087287101664,
+        "log_loss": 0.6003855937453726,
+        "value_mape": 0.4881042279621886,
+        "value_max_ape": 0.6420860520409273,
+        "train_window": "2"
+      },
+      {
+        "model": "gradient_boosting",
+        "auc": 0.6370778440867525,
+        "brier": 0.22474872667582269,
+        "log_loss": 0.6198563968837578,
+        "value_mape": 0.4574604682890998,
+        "value_max_ape": 0.6211605180515462,
+        "train_window": "2"
+      },
+      {
+        "model": "constant_rate",
+        "auc": 0.5,
+        "brier": 0.23017903543101248,
+        "log_loss": 0.6533270567788381,
+        "value_mape": 0.7008717915694769,
+        "value_max_ape": 1.0184163724925013,
+        "train_window": "all"
+      },
+      {
+        "model": "age_bucket_rate",
+        "auc": 0.6604947740653236,
+        "brier": 0.19893840298696644,
+        "log_loss": 0.5701272730657716,
+        "value_mape": 0.474004602422171,
+        "value_max_ape": 0.6092110529504906,
+        "train_window": "all"
+      },
+      {
+        "model": "logistic",
+        "auc": 0.6329023212755795,
+        "brier": 0.21685694745174866,
+        "log_loss": 0.6069166877107689,
+        "value_mape": 0.552248433486628,
+        "value_max_ape": 0.7304173156491867,
+        "train_window": "all"
+      },
+      {
+        "model": "gradient_boosting",
+        "auc": 0.6272942298687806,
+        "brier": 0.2230172194527693,
+        "log_loss": 0.6151642711800359,
+        "value_mape": 0.4835268434184452,
+        "value_max_ape": 0.6550341066090105,
+        "train_window": "all"
+      }
+    ],
+    "final_model": "age_bucket_rate",
+    "train_window": 1,
+    "backtest_value_by_snapshot": [
+      {
+        "snapshot": "2017-07-01",
+        "open_deals": 1686.0,
+        "actual_won_value": 1421254.0,
+        "expected_constant_rate": 1930853.731578947,
+        "expected_age_bucket_rate": 1579679.6885924123,
+        "expected_logistic": 1608758.5927871983,
+        "expected_gradient_boosting": 1869928.6061284412
+      },
+      {
+        "snapshot": "2017-08-01",
+        "open_deals": 2257.0,
+        "actual_won_value": 1719442.0,
+        "expected_constant_rate": 2440308.9344870215,
+        "expected_age_bucket_rate": 2055397.2636305834,
+        "expected_logistic": 2336844.69890692,
+        "expected_gradient_boosting": 2102187.274985362
+      },
+      {
+        "snapshot": "2017-09-01",
+        "open_deals": 2265.0,
+        "actual_won_value": 1298386.0,
+        "expected_constant_rate": 2162720.6201954396,
+        "expected_age_bucket_rate": 1917033.5940029998,
+        "expected_logistic": 2050490.3558163552,
+        "expected_gradient_boosting": 2172128.398251391
+      },
+      {
+        "snapshot": "2017-10-01",
+        "open_deals": 2409.0,
+        "actual_won_value": 1219993.0,
+        "expected_constant_rate": 2040808.7366548046,
+        "expected_age_bucket_rate": 1576232.171394073,
+        "expected_logistic": 1628693.9518474347,
+        "expected_gradient_boosting": 1782965.6630816227
+      }
+    ],
+    "calibration": [
+      {
+        "bin": 0,
+        "predicted": 0.0,
+        "observed": 0.001160092807424594,
+        "deals": 862
+      },
+      {
+        "bin": 1,
+        "predicted": 0.036111159569457284,
+        "observed": 0.0,
+        "deals": 862
+      },
+      {
+        "bin": 2,
+        "predicted": 0.22716982787595028,
+        "observed": 0.13008130081300814,
+        "deals": 861
+      },
+      {
+        "bin": 3,
+        "predicted": 0.3866804870755547,
+        "observed": 0.18445475638051045,
+        "deals": 862
+      },
+      {
+        "bin": 4,
+        "predicted": 0.4016460339154091,
+        "observed": 0.302784222737819,
+        "deals": 862
+      },
+      {
+        "bin": 5,
+        "predicted": 0.4382212117920422,
+        "observed": 0.23577235772357724,
+        "deals": 861
+      },
+      {
+        "bin": 6,
+        "predicted": 0.4707888167174566,
+        "observed": 0.4396751740139211,
+        "deals": 862
+      },
+      {
+        "bin": 7,
+        "predicted": 0.48698334249273595,
+        "observed": 0.4878048780487805,
+        "deals": 861
+      },
+      {
+        "bin": 8,
+        "predicted": 0.4992127341115979,
+        "observed": 0.4953596287703016,
+        "deals": 862
+      },
+      {
+        "bin": 9,
+        "predicted": 0.5100675028611047,
+        "observed": 0.5104408352668214,
+        "deals": 862
+      }
+    ],
+    "current_pipeline": {
+      "open_engaging_deals": 1589,
+      "list_value": 3892229.0,
+      "expected_value": 52403.09365133344
+    },
+    "monte_carlo": {
+      "base": {
+        "draws": 20000,
+        "new_business_scale": 1.0,
+        "team_target": 2942620.8000000007,
+        "bookings_p10": 1469464.7151660542,
+        "bookings_p50": 1580640.2238258768,
+        "bookings_p90": 1696186.2799943741,
+        "pipeline_part_p50": 41074.11319951671,
+        "p_team_hits_target": 0.0,
+        "expected_reps_at_quota": 1.23455,
+        "expected_reps_below_50pct": 14.07695,
+        "reps": 30,
+        "plans": {
+          "linear": {
+            "cost_p50": 82109.10451998514,
+            "cost_p90": 89542.11281887481,
+            "cost_p99": 96384.14359753294,
+            "cost_of_sales_p50": 0.05198152148153396,
+            "budget": 150000.0,
+            "p_over_budget": 0.0
+          },
+          "accelerator": {
+            "cost_p50": 58994.469120459195,
+            "cost_p90": 73068.98073103183,
+            "cost_p99": 86179.41066657577,
+            "cost_of_sales_p50": 0.03734802075653683,
+            "budget": 150000.0,
+            "p_over_budget": 0.0
+          },
+          "capped": {
+            "cost_p50": 57058.415854063904,
+            "cost_p90": 68576.62333691024,
+            "cost_p99": 77608.75998092594,
+            "cost_of_sales_p50": 0.036086433820419345,
+            "budget": 150000.0,
+            "p_over_budget": 0.0
+          }
+        }
+      },
+      "downside_new_business_-25pct": {
+        "draws": 20000,
+        "new_business_scale": 0.75,
+        "team_target": 2942620.8000000007,
+        "bookings_p10": 1097886.6462060509,
+        "bookings_p50": 1194518.0222065763,
+        "bookings_p90": 1295054.0636690399,
+        "pipeline_part_p50": 41074.11319951671,
+        "p_team_hits_target": 0.0,
+        "expected_reps_at_quota": 0.5241,
+        "expected_reps_below_50pct": 22.3175,
+        "reps": 30,
+        "plans": {
+          "linear": {
+            "cost_p50": 62000.674662217425,
+            "cost_p90": 68639.9827923859,
+            "cost_p99": 74070.80417860748,
+            "cost_of_sales_p50": 0.05194864233931805,
+            "budget": 150000.0,
+            "p_over_budget": 0.0
+          },
+          "accelerator": {
+            "cost_p50": 26723.005789636467,
+            "cost_p90": 38372.78085392421,
+            "cost_p99": 48981.8391035879,
+            "cost_of_sales_p50": 0.02239665400920017,
+            "budget": 150000.0,
+            "p_over_budget": 0.0
+          },
+          "capped": {
+            "cost_p50": 26037.55051311684,
+            "cost_p90": 35882.66885097094,
+            "cost_p99": 44158.81816972649,
+            "cost_of_sales_p50": 0.021822930858947032,
+            "budget": 150000.0,
+            "p_over_budget": 0.0
+          }
+        }
+      },
+      "forecast_based_target": {
+        "draws": 20000,
+        "new_business_scale": 1.0,
+        "team_target": 1580640.2238258761,
+        "bookings_p10": 1469464.7151660542,
+        "bookings_p50": 1580640.2238258768,
+        "bookings_p90": 1696186.2799943741,
+        "pipeline_part_p50": 41074.11319951671,
+        "p_team_hits_target": 0.5,
+        "expected_reps_at_quota": 13.5693,
+        "expected_reps_below_50pct": 2.63165,
+        "reps": 30,
+        "plans": {
+          "linear": {
+            "cost_p50": 152859.55348210773,
+            "cost_p90": 166697.31649559338,
+            "cost_p99": 179434.87801024804,
+            "cost_of_sales_p50": 0.09677212057590845,
+            "budget": 150000.0,
+            "p_over_budget": 0.60965
+          },
+          "accelerator": {
+            "cost_p50": 174538.30222227285,
+            "cost_p90": 200161.0831987098,
+            "cost_p99": 224200.1099647495,
+            "cost_of_sales_p50": 0.11045225836832855,
+            "budget": 150000.0,
+            "p_over_budget": 0.9188
+          },
+          "capped": {
+            "cost_p50": 151792.04545997226,
+            "cost_p90": 165306.4939825641,
+            "cost_p99": 176769.38176523428,
+            "cost_of_sales_p50": 0.09607971818322747,
+            "budget": 150000.0,
+            "p_over_budget": 0.56925
+          }
+        }
+      }
+    }
+  },
+  "runtime_seconds": 16.9
+}
